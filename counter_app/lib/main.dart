@@ -20,7 +20,7 @@ class MyCounter extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Counters',
-      theme: ThemeData(primarySwatch: Colors.blue),
+      theme: ThemeData(primarySwatch: Colors.purple),
       home: const MainMenu(),
     );
   }
@@ -42,14 +42,14 @@ class MainMenu extends StatelessWidget {
               itemCount: globalState.counters.length,
               onReorder: globalState.reOrder,
               itemBuilder: (context, index) {
-                final c = globalState.counters[index];
+                final counter = globalState.counters[index];
                 return Card(
-                  key: ValueKey(c),
-                  color: c.color.withValues(alpha: 0.2),
+                  key: ValueKey(counter),
+                  color: counter.color.withValues(alpha: 0.2),
                   child: ListTile(
-                    title: Text(c.label, style: TextStyle(color: c.color)),
-                    subtitle: Text("Value: ${c.value}"),
-                    onTap: () { // the burger that holds the options listed below 
+                    title: Text(counter.label, style: TextStyle(color: counter.color)),
+                    subtitle: Text("Value: ${counter.value}"),
+                    onTap: () { // the button that holds the options listed below 
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -60,9 +60,9 @@ class MainMenu extends StatelessWidget {
                     trailing: PopupMenuButton<String>(
                       onSelected: (choice) {
                         if (choice == "Rename") {
-                          _showRenameDialog(context, globalState, index, c.label);
+                          _showRenameDialog(context, globalState, index, counter.label);
                         } else if (choice == "Change Color") {
-                          _showColorPicker(context, globalState, index, c.color);
+                          _showColorPicker(context, globalState, index, counter.color);
                         } else if (choice == "Delete") {
                           globalState.delCounter(index);
                         }
@@ -150,6 +150,7 @@ class CounterScreen extends StatelessWidget {
       body: Center(
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           TweenAnimationBuilder<double>(
+            key: ValueKey(counter.value),
             tween: Tween(begin: 1, end: 1.2),
             duration: const Duration(milliseconds: 200),
             builder: (context, scale, child) {
